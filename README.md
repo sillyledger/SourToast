@@ -1,14 +1,10 @@
 # SourToast
 
-A quiet little corner of the internet. Warm ideas, gently served.
+A quiet place for projects that didn't make it.
 
 ## Stack
 
-- Next.js 16 (App Router, `src/` directory)
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- DM Sans via `next/font`
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · DM Sans
 
 ## Getting started
 
@@ -19,7 +15,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Deploying
+## Content
 
-Ready to connect to Vercel — import the GitHub repository and use the default
-Next.js settings. No environment variables are required for the current page.
+The buried projects live in `src/lib/graves.ts`. Edit that file to change what
+appears on the page.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Press_Start_2P } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -7,23 +7,14 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const pressStart = Press_Start_2P({
-  variable: "--font-press-start",
-  subsets: ["latin"],
-  weight: "400",
-});
-
 export const metadata: Metadata = {
-  title: "SourToast",
-  description: "Where good ideas go to get moldy.",
+  title: "SourToast — a graveyard for dead projects",
+  description: "Every idea starts fresh. Some turn sour.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${pressStart.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${dmSans.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

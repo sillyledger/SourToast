@@ -1,54 +1,98 @@
-import Link from "next/link";
-import { PixelToast } from "@/components/pixel-toast";
-import { SiteNav } from "@/components/site-nav";
+import { graves } from "@/lib/graves";
+
+const items = graves.slice(0, 4);
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteNav />
-      <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-20">
-        <div
-          aria-hidden="true"
-          className="animate-gentle-glow pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-[70%] rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(217,160,102,0.20), transparent 65%)",
-          }}
-        />
-
-        <div className="relative z-10 flex flex-col items-center text-center">
-          <PixelToast mood="fresh" className="mb-8 h-16 w-16" />
-
-          <span className="mb-9 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-pixel text-[8px] font-medium tracking-[0.08em] text-muted backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            SOMETHING WARM IS COMING
+    <div className="min-h-screen">
+      <aside className="fixed left-0 top-0 z-10 hidden h-full w-[260px] flex-col px-8 py-10 lg:flex">
+        <div className="flex items-center gap-3">
+          <span className="h-3 w-3 rounded-[2px] bg-foreground" />
+          <span className="font-mono text-[11px] tracking-[0.14em] text-foreground">
+            SOURTOAST
           </span>
-
-          <h1 className="text-[clamp(3.5rem,12vw,8rem)] leading-none font-semibold tracking-[-0.06em]">
-            <span className="bg-gradient-to-b from-foreground via-foreground to-accent/70 bg-clip-text text-transparent">
-              SourToast
-            </span>
-          </h1>
-
-          <p className="mt-7 max-w-md text-pretty text-base leading-relaxed text-muted sm:text-lg">
-            A quiet little corner of the internet. Warm ideas, gently served.
-          </p>
-
-          <Link
-            href="/graveyard"
-            className="mt-10 rounded-full bg-foreground px-7 py-3 text-sm font-medium text-background transition-all duration-300 hover:bg-accent hover:shadow-[0_0_30px_rgba(217,160,102,0.25)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            Enter the graveyard
-          </Link>
-
-          <p className="mt-5 font-pixel text-[8px] tracking-[0.15em] text-muted/60">
-            THE GAMES COME LATER
-          </p>
         </div>
 
-        <footer className="absolute bottom-8 text-xs tracking-[0.08em] text-muted/60">
-          © 2026 SOURTOAST
-        </footer>
+        <nav className="mt-16 flex flex-col gap-3 font-mono text-[11px] text-muted">
+          <span className="text-foreground">[1] Graveyard</span>
+          <span>[2] The moment</span>
+          <span>[3] About</span>
+          <span>[4] Contact</span>
+        </nav>
+
+        <p className="mt-auto font-mono text-[10px] leading-relaxed text-subtle">
+          A quiet place for
+          <br />
+          projects that didn&apos;t make it.
+        </p>
+      </aside>
+
+      <div className="flex items-center justify-between px-6 py-6 lg:hidden">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-foreground" />
+          <span className="font-mono text-[11px] tracking-[0.14em]">SOURTOAST</span>
+        </div>
+        <span className="font-mono text-[10px] text-muted">2026</span>
+      </div>
+
+      <main className="px-6 pb-24 pt-6 lg:ml-[260px] lg:px-12 lg:pt-10 xl:px-16">
+        <div className="flex items-start justify-between">
+          <span className="font-mono text-[10px] tracking-[0.16em] text-subtle">
+            / 001 — THE GRAVEYARD
+          </span>
+          <a
+            href="https://github.com/sillyledger/SourToast"
+            className="font-mono text-[10px] text-muted transition-colors hover:text-foreground"
+          >
+            GitHub ↗
+          </a>
+        </div>
+
+        <section className="mt-20 xl:mt-28">
+          <h1 className="max-w-[14ch] text-[clamp(3rem,7.4vw,7rem)] font-normal leading-[1.03] tracking-[-0.055em] text-foreground">
+            a graveyard for dead projects
+          </h1>
+          <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.7] text-muted sm:text-base">
+            Every idea starts fresh. Some turn sour. This is where the ones that
+            didn&apos;t make it go to rest — with the exact moment each one went
+            wrong.
+          </p>
+          <a
+            href="#graves"
+            className="mt-10 inline-block border-b border-subtle pb-1 font-mono text-[11px] tracking-wide text-foreground transition-colors hover:border-foreground"
+          >
+            Browse the graves ↓
+          </a>
+        </section>
+
+        <section id="graves" className="mt-24 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {items.map((grave, index) => (
+            <article
+              key={grave.slug}
+              className="flex min-h-[230px] flex-col justify-between rounded-lg border border-line bg-surface p-5 transition-colors hover:border-subtle"
+            >
+              <span className="font-mono text-[10px] text-subtle">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+                  {grave.name}
+                </h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                  {grave.pitch}
+                </p>
+                <p className="mt-5 font-mono text-[10px] text-subtle">
+                  DIED {grave.died.toUpperCase()}
+                </p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <div className="mt-10 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
+          <span>{String(graves.length).padStart(2, "0")} BURIED · 00 RESURRECTED</span>
+          <span>© 2026 SOURTOAST</span>
+        </div>
       </main>
     </div>
   );
