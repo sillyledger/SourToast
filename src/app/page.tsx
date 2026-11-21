@@ -38,7 +38,7 @@ export default function Home() {
       <main className="px-6 pb-24 pt-6 lg:ml-[260px] lg:px-12 lg:pt-10 xl:px-16">
         <div className="flex items-start justify-between">
           <span className="font-mono text-[10px] tracking-[0.16em] text-subtle">
-            / 001 — THE GRAVEYARD
+            001 / THE GRAVEYARD
           </span>
           <a
             href="https://github.com/sillyledger/SourToast"
@@ -52,11 +52,34 @@ export default function Home() {
           <h1 className="max-w-[14ch] text-[clamp(3rem,7.4vw,7rem)] font-normal leading-[1.03] tracking-[-0.055em] text-foreground">
             a graveyard for dead projects
           </h1>
-          <p className="mt-10 max-w-[46ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-            Every idea starts fresh. Some turn sour. This is where the ones that
-            didn&apos;t make it go to rest — with the exact moment each one went
-            wrong.
-          </p>
+          <div className="mt-10 grid max-w-[86ch] gap-x-12 gap-y-5 text-[17px] leading-[1.65] text-muted sm:grid-cols-2 sm:text-[19px]">
+            <p className="max-w-[42ch]">
+              Every idea starts fresh. Mine tend to turn sour. This is my
+              personal graveyard of dead-ass projects I built, plus the exact
+              moment each one gave up. I&apos;m{" "}
+              <a
+                href="https://www.pieterborremans.com/blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-link"
+              >
+                Pieter Borremans
+              </a>
+              .
+            </p>
+            <p className="max-w-[42ch]">
+              I also build{" "}
+              <a
+                href="https://www.onpointvc.com/absurdity-projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-link"
+              >
+                absurd projects
+              </a>
+              . That&apos;s where the weird ones go before they end up here.
+            </p>
+          </div>
           <a
             href="#graves"
             className="mt-10 inline-block border-b border-subtle pb-1 font-mono text-[11px] tracking-wide text-foreground transition-colors hover:border-foreground"
