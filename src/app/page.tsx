@@ -144,7 +144,7 @@ export default function Home() {
               <div className="flex flex-1 items-center justify-center py-6">
                 <ToastSpecimen
                   variant={project.variant}
-                  className="h-16 w-16 text-muted opacity-70 transition-opacity group-hover:opacity-100"
+                  className="h-20 w-20 text-muted opacity-90 transition-opacity group-hover:opacity-100"
                 />
               </div>
 
