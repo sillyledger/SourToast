@@ -8,7 +8,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SourToast: a graveyard for dead projects",
+  title: "SourToast: a graveyard for my dead projects",
   description: "Every idea starts fresh. Some turn sour.",
 };
 
