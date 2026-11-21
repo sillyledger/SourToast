@@ -50,7 +50,7 @@ export default function Home() {
 
         <section className="mt-20 xl:mt-28">
           <h1 className="max-w-[14ch] text-[clamp(3rem,7.4vw,7rem)] font-normal leading-[1.03] tracking-[-0.055em] text-foreground">
-            a graveyard for dead projects
+            a graveyard for my dead projects
           </h1>
           <div className="mt-10 grid max-w-[86ch] gap-x-12 gap-y-5 text-[17px] leading-[1.65] text-muted sm:grid-cols-2 sm:text-[19px]">
             <p className="max-w-[42ch]">
@@ -67,25 +67,27 @@ export default function Home() {
               </a>
               .
             </p>
-            <p className="max-w-[42ch]">
-              I also build{" "}
+            <div className="flex max-w-[42ch] flex-col items-start gap-7">
+              <p>
+                I also build{" "}
+                <a
+                  href="https://www.onpointvc.com/absurdity-projects"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-link"
+                >
+                  absurd projects
+                </a>
+                . That&apos;s where the weird ones go before they end up here.
+              </p>
               <a
-                href="https://www.onpointvc.com/absurdity-projects"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-link"
+                href="#graves"
+                className="border-b border-subtle pb-1 font-mono text-[11px] tracking-wide text-foreground transition-colors hover:border-foreground"
               >
-                absurd projects
+                Browse the graves ↓
               </a>
-              . That&apos;s where the weird ones go before they end up here.
-            </p>
+            </div>
           </div>
-          <a
-            href="#graves"
-            className="mt-10 inline-block border-b border-subtle pb-1 font-mono text-[11px] tracking-wide text-foreground transition-colors hover:border-foreground"
-          >
-            Browse the graves ↓
-          </a>
         </section>
 
         <section id="graves" className="mt-24 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -114,7 +116,17 @@ export default function Home() {
 
         <div className="mt-10 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
           <span>{String(graves.length).padStart(2, "0")} BURIED · 00 RESURRECTED</span>
-          <span>© 2026 SOURTOAST</span>
+          <span>
+            © 2026 SOURTOAST,{" "}
+            <a
+              href="https://www.onpointvc.com/absurdity-projects"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              An Absurdity Index project by OnPoint VC
+            </a>
+          </span>
         </div>
       </main>
     </div>
