@@ -80,9 +80,35 @@ const projects: Project[] = [
   {
     name: "Kiroka",
     pitch: "Track your subscriptions and spending. It works. The brand doesn't fit.",
-    died: "TBD",
+    died: "Oct 2026",
     variant: "misfit",
     status: "MISLABELLED",
+    story: [
+      {
+        label: "THE IDEA",
+        text: "Wanted to build a subscription tracker.",
+      },
+      {
+        label: "THE BUILD",
+        text: "Works flawlessly. Reminders come in like a charm.",
+      },
+      {
+        label: "THE PROBLEM",
+        text: "Realized nobody uses a web app for subscription tracking.",
+      },
+      {
+        label: "THE LIMIT",
+        text: "At the time, I didn't know how to build mobile apps with Claude and Xcode.",
+      },
+      {
+        label: "THE NAME",
+        text: "Bad domain again. It was a test project.",
+      },
+      {
+        label: "THE END",
+        text: "Dead, kinda. Still online, and will come back with a better idea and a rebrand.",
+      },
+    ],
   },
   {
     name: "Breadly",
