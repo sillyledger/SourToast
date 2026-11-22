@@ -2,11 +2,12 @@
 
 :root {
   --background: #0c0c0c;
-  --foreground: #f2f1ef;
-  --muted: #8b8b89;
-  --subtle: #5c5c5a;
-  --surface: #121212;
-  --line: #232323;
+  --foreground: #f6f6f4;
+  --muted: #bcbcb8;
+  --subtle: #6f6f6b;
+  --surface: #141414;
+  --line: #242424;
+  --gold: #c9a227;
 }
 
 @theme inline {
@@ -35,7 +36,7 @@ body {
 }
 
 .inline-link {
-  color: #c9a227;
+  color: var(--gold);
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: 1px;
@@ -45,4 +46,19 @@ body {
 
 .inline-link:hover {
   color: #e3bf4e;
+}
+
+.status-label {
+  color: var(--gold);
+}
+
+.status-label::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-right: 7px;
+  vertical-align: middle;
 }

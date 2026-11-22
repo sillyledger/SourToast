@@ -22,10 +22,7 @@ const projects: Project[] = [
     variant: "cooked",
     status: "COOKED",
     story: [
-      {
-        label: "THE IDEA",
-        text: "Wanted to build one because everyone had one.",
-      },
+      { label: "THE IDEA", text: "Wanted to build one because everyone had one." },
       {
         label: "THE BRAND",
         text: "Stayed with the Japanese-inspired brand. The domain never felt right.",
@@ -55,10 +52,7 @@ const projects: Project[] = [
         label: "THE PROBLEM",
         text: "Hard to track what others build with, and I couldn't remember it myself.",
       },
-      {
-        label: "THE FEELING",
-        text: "Still think it's a great idea.",
-      },
+      { label: "THE FEELING", text: "Still think it's a great idea." },
       {
         label: "THE BUILD",
         text: "Started in the early days of my vibe coding journey.",
@@ -67,10 +61,7 @@ const projects: Project[] = [
         label: "THE REALITY",
         text: "Can't monetize it right now. Needed focus for a real SaaS, not passion projects.",
       },
-      {
-        label: "THE NAME",
-        text: "Wrong name again, probably.",
-      },
+      { label: "THE NAME", text: "Wrong name again, probably." },
       {
         label: "THE END",
         text: "Probably cooked to fuck. Might make a comeback in 2028.",
@@ -84,10 +75,7 @@ const projects: Project[] = [
     variant: "misfit",
     status: "MISLABELLED",
     story: [
-      {
-        label: "THE IDEA",
-        text: "Wanted to build a subscription tracker.",
-      },
+      { label: "THE IDEA", text: "Wanted to build a subscription tracker." },
       {
         label: "THE BUILD",
         text: "Works flawlessly. Reminders come in like a charm.",
@@ -100,10 +88,7 @@ const projects: Project[] = [
         label: "THE LIMIT",
         text: "At the time, I didn't know how to build mobile apps with Claude and Xcode.",
       },
-      {
-        label: "THE NAME",
-        text: "Bad domain again. It was a test project.",
-      },
+      { label: "THE NAME", text: "Bad domain again. It was a test project." },
       {
         label: "THE END",
         text: "Dead, kinda. Still online, and will come back with a better idea and a rebrand.",
@@ -149,50 +134,43 @@ export function GraveCards() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="graves" className="mt-24 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <section id="graves" className="mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {projects.map((project, index) => {
         const isOpen = open === project.name;
 
         return (
-          <article
-            key={project.name}
-            className="group flex flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-subtle"
-          >
+          <article key={project.name} className="group">
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : project.name)}
-              className="flex w-full flex-col text-left"
+              className="block w-full text-left"
             >
-              <span className="flex items-center justify-between font-mono text-[10px] text-subtle">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span>{project.status}</span>
-              </span>
-
-              <span className="flex flex-1 items-center justify-center py-6">
+              <span className="relative flex h-[270px] items-center justify-center rounded-xl border border-line bg-surface transition-colors group-hover:border-subtle">
+                <span className="absolute left-[18px] top-[18px] font-mono text-[10px] text-subtle">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="status-label absolute right-[18px] top-[18px] font-mono text-[10px]">
+                  {project.status}
+                </span>
                 <ToastSpecimen
                   variant={project.variant}
-                  className="h-20 w-20 text-muted opacity-90 transition-opacity group-hover:opacity-100"
+                  className="h-[108px] w-[108px] text-muted opacity-90 transition-opacity group-hover:opacity-100"
                 />
               </span>
 
-              <span className="block">
-                <span className="block text-[15px] font-medium tracking-[-0.01em] text-foreground">
+              <span className="mt-5 block">
+                <span className="block text-[18px] font-medium tracking-[-0.01em] text-foreground">
                   {project.name}
                 </span>
-                <span className="mt-2 block text-[13px] leading-relaxed text-muted">
+                <span className="mt-2 block text-[14px] leading-relaxed text-muted">
                   {project.pitch}
                 </span>
-                <span className="mt-5 block font-mono text-[10px] text-subtle">
-                  DIED {project.died.toUpperCase()}
+                <span className="mt-4 flex items-center justify-between font-mono text-[10px] text-subtle">
+                  <span>DIED {project.died.toUpperCase()}</span>
+                  <span>{project.story ? (isOpen ? "CLOSE" : "THE MOMENT +") : ""}</span>
                 </span>
               </span>
-
-              {project.story && (
-                <span className="mt-4 block font-mono text-[9px] tracking-wider text-subtle">
-                  {isOpen ? "CLOSE" : "THE MOMENT +"}
-                </span>
-              )}
             </button>
 
             {isOpen && project.story && (

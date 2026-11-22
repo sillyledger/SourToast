@@ -1,109 +1,58 @@
 import { GraveCards, PROJECT_COUNT } from "@/components/grave-cards";
+import { SiteShell } from "@/components/site-shell";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <aside className="fixed left-0 top-0 z-10 hidden h-full w-[260px] flex-col px-8 py-10 lg:flex">
-        <div className="flex items-center gap-3">
-          <span className="h-3 w-3 rounded-[2px] bg-foreground" />
-          <span className="font-mono text-[11px] tracking-[0.14em] text-foreground">
-            SOURTOAST
-          </span>
-        </div>
-
-        <nav className="mt-16 flex flex-col gap-3 font-mono text-[11px] text-muted">
-          <span className="text-foreground">[1] Graveyard</span>
-          <span>[2] About</span>
-          <span>[3] Contact</span>
-        </nav>
-
-        <p className="mt-auto font-mono text-[10px] leading-relaxed text-subtle">
-          A quiet place for
-          <br />
-          projects that didn&apos;t make it.
-        </p>
-      </aside>
-
-      <div className="flex items-center justify-between px-6 py-6 lg:hidden">
-        <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-foreground" />
-          <span className="font-mono text-[11px] tracking-[0.14em]">SOURTOAST</span>
-        </div>
-        <span className="font-mono text-[10px] text-muted">2026</span>
-      </div>
-
-      <main className="px-6 pb-24 pt-6 lg:ml-[260px] lg:px-12 lg:pt-10 xl:px-16">
-        <div className="flex items-start justify-between">
-          <span className="font-mono text-[10px] tracking-[0.16em] text-subtle">
-            001 / THE GRAVEYARD
-          </span>
-          <a
-            href="https://github.com/sillyledger"
-            className="font-mono text-[10px] text-muted transition-colors hover:text-foreground"
-          >
-            GitHub ↗
-          </a>
-        </div>
-
-        <section className="mt-20 xl:mt-28">
-          <h1 className="max-w-[14ch] text-[clamp(3rem,7.4vw,7rem)] font-normal leading-[1.03] tracking-[-0.055em] text-foreground">
-            a graveyard for my dead projects
-          </h1>
-          <div className="mt-10 grid max-w-[86ch] gap-x-12 gap-y-5 text-[17px] leading-[1.65] text-muted sm:grid-cols-2 sm:text-[19px]">
-            <p className="max-w-[42ch]">
-              Every idea starts fresh. Mine tend to turn sour. This is my
-              personal graveyard of dead-ass projects I built, plus the exact
-              moment each one gave up. I&apos;m{" "}
-              <a
-                href="https://www.pieterborremans.com/blog"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-link"
-              >
-                Pieter Borremans
-              </a>
-              .
-            </p>
-            <div className="flex max-w-[42ch] flex-col items-start gap-7">
-              <p>
-                I also build{" "}
-                <a
-                  href="https://www.onpointvc.com/absurdity-projects"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-link"
-                >
-                  absurd projects
-                </a>
-                . That&apos;s where the weird ones go when they work.
-              </p>
-              <a
-                href="#graves"
-                className="border-b border-subtle pb-1 font-mono text-[11px] tracking-wide text-foreground transition-colors hover:border-foreground"
-              >
-                Browse the graves ↓
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <GraveCards />
-
-        <div className="mt-10 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
-          <span>{PROJECT_COUNT} BURIED · 00 RESURRECTED</span>
-          <span>
-            © 2026 SOURTOAST,{" "}
+    <SiteShell active="graveyard">
+      <section className="mt-5">
+        <h1 className="max-w-[15ch] text-[clamp(3.5rem,6.4vw,6.5rem)] font-medium leading-[1.02] tracking-[-0.055em] text-foreground">
+          a graveyard for my dead projects
+        </h1>
+        <div className="mt-10 grid max-w-[1120px] gap-x-12 gap-y-6 text-[17px] leading-[1.6] text-muted sm:grid-cols-2 sm:text-[18px]">
+          <p className="max-w-[46ch]">
+            This is my personal graveyard of dead-ass projects I built, plus the
+            exact moment each one gave up. I&apos;m{" "}
+            <a
+              href="https://www.pieterborremans.com/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              Pieter Borremans
+            </a>
+            .
+          </p>
+          <p className="max-w-[46ch]">
+            I also build{" "}
             <a
               href="https://www.onpointvc.com/absurdity-projects"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-link"
             >
-              An Absurdity Index project by OnPoint VC
+              absurd projects
             </a>
-          </span>
+            . That&apos;s where the weird ones go when they work.
+          </p>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <GraveCards />
+
+      <div className="mt-16 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
+        <span>{PROJECT_COUNT} BURIED · 00 RESURRECTED</span>
+        <span>
+          © 2026 SOURTOAST,{" "}
+          <a
+            href="https://www.onpointvc.com/absurdity-projects"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-link"
+          >
+            An Absurdity Index project by OnPoint VC
+          </a>
+        </span>
+      </div>
+    </SiteShell>
   );
 }
