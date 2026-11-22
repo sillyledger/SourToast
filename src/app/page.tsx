@@ -69,9 +69,8 @@ export default function Home() {
 
         <nav className="mt-16 flex flex-col gap-3 font-mono text-[11px] text-muted">
           <span className="text-foreground">[1] Graveyard</span>
-          <span>[2] The moment</span>
-          <span>[3] About</span>
-          <span>[4] Contact</span>
+          <span>[2] About</span>
+          <span>[3] Contact</span>
         </nav>
 
         <p className="mt-auto font-mono text-[10px] leading-relaxed text-subtle">
@@ -132,7 +131,7 @@ export default function Home() {
                 >
                   absurd projects
                 </a>
-                . That&apos;s where the weird ones go before they end up here.
+                . That&apos;s where the weird ones go when they work.
               </p>
               <a
                 href="#graves"
