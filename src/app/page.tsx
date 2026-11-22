@@ -15,9 +15,16 @@ const projects: Project[] = [
   {
     name: "Harova",
     pitch: "A curated directory of software, services, and platforms",
-    died: "2025",
-    variant: "mould",
-    status: "MOULD",
+    died: "Aug 2026",
+    variant: "cooked",
+    status: "COOKED",
+  },
+  {
+    name: "Liyo",
+    pitch: "One shareable page for your stack, tools, books and desk setup.",
+    died: "TBD",
+    variant: "undecided",
+    status: "UNDECIDED",
   },
   {
     name: "Breadly",
@@ -81,7 +88,7 @@ export default function Home() {
             001 / THE GRAVEYARD
           </span>
           <a
-            href="https://github.com/sillyledger/SourToast"
+            href="https://github.com/sillyledger"
             className="font-mono text-[10px] text-muted transition-colors hover:text-foreground"
           >
             GitHub ↗

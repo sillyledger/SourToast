@@ -5,7 +5,9 @@ export type ToastVariant =
   | "bitten"
   | "cracked"
   | "stale"
-  | "halved";
+  | "halved"
+  | "cooked"
+  | "undecided";
 
 const BASE = "M6 21 V10 C6 6 8.5 4 12 4 C15.5 4 18 6 18 10 V21 Z";
 
@@ -75,6 +77,29 @@ export function ToastSpecimen({
         <>
           <path d="M12 4 V21" />
           <path d="M12 5 L13.5 6.5" />
+        </>
+      )}
+
+      {variant === "cooked" && (
+        <>
+          <path
+            d="M6 10 C6 6 8.5 4 12 4 C15.5 4 18 6 18 10 Z"
+            fill="currentColor"
+            fillOpacity="0.35"
+            stroke="none"
+          />
+          <circle cx="9.5" cy="12" r="1" fill="currentColor" stroke="none" />
+          <circle cx="14" cy="14" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="11" cy="17" r="0.7" fill="currentColor" stroke="none" />
+          <path d="M15 8 L16 9" />
+        </>
+      )}
+
+      {variant === "undecided" && (
+        <>
+          <path d="M12 6 V20" strokeDasharray="2 2" />
+          <circle cx="9.5" cy="12" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="9" cy="16" r="0.6" fill="currentColor" stroke="none" />
         </>
       )}
     </svg>
