@@ -46,6 +46,36 @@ const projects: Project[] = [
     died: "TBD",
     variant: "undecided",
     status: "UNDECIDED",
+    story: [
+      {
+        label: "THE IDEA",
+        text: "Got tired of explaining my stack, tools and interests to other solo builders.",
+      },
+      {
+        label: "THE PROBLEM",
+        text: "Hard to track what others build with, and I couldn't remember it myself.",
+      },
+      {
+        label: "THE FEELING",
+        text: "Still think it's a great idea.",
+      },
+      {
+        label: "THE BUILD",
+        text: "Started in the early days of my vibe coding journey.",
+      },
+      {
+        label: "THE REALITY",
+        text: "Can't monetize it right now. Needed focus for a real SaaS, not passion projects.",
+      },
+      {
+        label: "THE NAME",
+        text: "Wrong name again, probably.",
+      },
+      {
+        label: "THE END",
+        text: "Probably cooked to fuck. Might make a comeback in 2028.",
+      },
+    ],
   },
   {
     name: "Kiroka",
@@ -79,7 +109,15 @@ const projects: Project[] = [
 
 export const PROJECT_COUNT = String(projects.length).padStart(2, "0");
 
-const STEP_VARIANTS: ToastVariant[] = ["stale", "cracked", "mould", "cooked"];
+const STEP_VARIANTS: ToastVariant[] = [
+  "stale",
+  "cracked",
+  "mould",
+  "cooked",
+  "undecided",
+  "misfit",
+  "halved",
+];
 
 export function GraveCards() {
   const [open, setOpen] = useState<string | null>(null);
