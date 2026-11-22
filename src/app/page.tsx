@@ -27,6 +27,13 @@ const projects: Project[] = [
     status: "UNDECIDED",
   },
   {
+    name: "Kiroka",
+    pitch: "Track your subscriptions and spending. It works. The brand doesn't fit.",
+    died: "TBD",
+    variant: "misfit",
+    status: "MISLABELLED",
+  },
+  {
     name: "Breadly",
     pitch: "LinkedIn for sourdough starters.",
     died: "May 2023",
