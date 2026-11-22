@@ -1,60 +1,4 @@
-import {
-  ToastSpecimen,
-  type ToastVariant,
-} from "@/components/toast-specimen";
-
-type Project = {
-  name: string;
-  pitch: string;
-  died: string;
-  variant: ToastVariant;
-  status: string;
-};
-
-const projects: Project[] = [
-  {
-    name: "Harova",
-    pitch: "A curated directory of software, services, and platforms",
-    died: "Aug 2026",
-    variant: "cooked",
-    status: "COOKED",
-  },
-  {
-    name: "Liyo",
-    pitch: "One shareable page for your stack, tools, books and desk setup.",
-    died: "TBD",
-    variant: "undecided",
-    status: "UNDECIDED",
-  },
-  {
-    name: "Kiroka",
-    pitch: "Track your subscriptions and spending. It works. The brand doesn't fit.",
-    died: "TBD",
-    variant: "misfit",
-    status: "MISLABELLED",
-  },
-  {
-    name: "Breadly",
-    pitch: "LinkedIn for sourdough starters.",
-    died: "May 2023",
-    variant: "burnt",
-    status: "BURNT",
-  },
-  {
-    name: "Crumb",
-    pitch: "A podcast about podcasts about bread.",
-    died: "Jun 2023",
-    variant: "crumbs",
-    status: "CRUMBS",
-  },
-  {
-    name: "Toastify",
-    pitch: "NFTs, but they're toast.",
-    died: "Nov 2022",
-    variant: "bitten",
-    status: "BITTEN",
-  },
-];
+import { GraveCards, PROJECT_COUNT } from "@/components/grave-cards";
 
 export default function Home() {
   return (
@@ -143,41 +87,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="graves" className="mt-24 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project, index) => (
-            <article
-              key={project.name}
-              className="group flex min-h-[280px] flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-subtle"
-            >
-              <div className="flex items-center justify-between font-mono text-[10px] text-subtle">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span>{project.status}</span>
-              </div>
-
-              <div className="flex flex-1 items-center justify-center py-6">
-                <ToastSpecimen
-                  variant={project.variant}
-                  className="h-20 w-20 text-muted opacity-90 transition-opacity group-hover:opacity-100"
-                />
-              </div>
-
-              <div>
-                <h2 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-                  {project.name}
-                </h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                  {project.pitch}
-                </p>
-                <p className="mt-5 font-mono text-[10px] text-subtle">
-                  DIED {project.died.toUpperCase()}
-                </p>
-              </div>
-            </article>
-          ))}
-        </section>
+        <GraveCards />
 
         <div className="mt-10 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
-          <span>{String(projects.length).padStart(2, "0")} BURIED · 00 RESURRECTED</span>
+          <span>{PROJECT_COUNT} BURIED · 00 RESURRECTED</span>
           <span>
             © 2026 SOURTOAST,{" "}
             <a

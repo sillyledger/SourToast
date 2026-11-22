@@ -1,0 +1,164 @@
+"use client";
+
+import { useState } from "react";
+import { ToastSpecimen, type ToastVariant } from "./toast-specimen";
+
+type Step = { label: string; text: string };
+
+type Project = {
+  name: string;
+  pitch: string;
+  died: string;
+  variant: ToastVariant;
+  status: string;
+  story?: Step[];
+};
+
+const projects: Project[] = [
+  {
+    name: "Harova",
+    pitch: "A curated directory of software, services, and platforms",
+    died: "Aug 2026",
+    variant: "cooked",
+    status: "COOKED",
+    story: [
+      {
+        label: "THE IDEA",
+        text: "Wanted to build one because everyone had one.",
+      },
+      {
+        label: "THE BRAND",
+        text: "Stayed with the Japanese-inspired brand. The domain never felt right.",
+      },
+      {
+        label: "THE POINT",
+        text: "Turned out it was practice for understanding vibe coding.",
+      },
+      {
+        label: "THE END",
+        text: "Too much manual work. Still online on purpose, because people keep submitting projects.",
+      },
+    ],
+  },
+  {
+    name: "Liyo",
+    pitch: "One shareable page for your stack, tools, books and desk setup.",
+    died: "TBD",
+    variant: "undecided",
+    status: "UNDECIDED",
+  },
+  {
+    name: "Kiroka",
+    pitch: "Track your subscriptions and spending. It works. The brand doesn't fit.",
+    died: "TBD",
+    variant: "misfit",
+    status: "MISLABELLED",
+  },
+  {
+    name: "Breadly",
+    pitch: "LinkedIn for sourdough starters.",
+    died: "May 2023",
+    variant: "burnt",
+    status: "BURNT",
+  },
+  {
+    name: "Crumb",
+    pitch: "A podcast about podcasts about bread.",
+    died: "Jun 2023",
+    variant: "crumbs",
+    status: "CRUMBS",
+  },
+  {
+    name: "Toastify",
+    pitch: "NFTs, but they're toast.",
+    died: "Nov 2022",
+    variant: "bitten",
+    status: "BITTEN",
+  },
+];
+
+export const PROJECT_COUNT = String(projects.length).padStart(2, "0");
+
+const STEP_VARIANTS: ToastVariant[] = ["stale", "cracked", "mould", "cooked"];
+
+export function GraveCards() {
+  const [open, setOpen] = useState<string | null>(null);
+
+  return (
+    <section id="graves" className="mt-24 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {projects.map((project, index) => {
+        const isOpen = open === project.name;
+
+        return (
+          <article
+            key={project.name}
+            className="group flex flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-subtle"
+          >
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? null : project.name)}
+              className="flex w-full flex-col text-left"
+            >
+              <span className="flex items-center justify-between font-mono text-[10px] text-subtle">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{project.status}</span>
+              </span>
+
+              <span className="flex flex-1 items-center justify-center py-6">
+                <ToastSpecimen
+                  variant={project.variant}
+                  className="h-20 w-20 text-muted opacity-90 transition-opacity group-hover:opacity-100"
+                />
+              </span>
+
+              <span className="block">
+                <span className="block text-[15px] font-medium tracking-[-0.01em] text-foreground">
+                  {project.name}
+                </span>
+                <span className="mt-2 block text-[13px] leading-relaxed text-muted">
+                  {project.pitch}
+                </span>
+                <span className="mt-5 block font-mono text-[10px] text-subtle">
+                  DIED {project.died.toUpperCase()}
+                </span>
+              </span>
+
+              {project.story && (
+                <span className="mt-4 block font-mono text-[9px] tracking-wider text-subtle">
+                  {isOpen ? "CLOSE" : "THE MOMENT +"}
+                </span>
+              )}
+            </button>
+
+            {isOpen && project.story && (
+              <div className="mt-5 border-t border-line pt-5">
+                <p className="font-mono text-[9px] tracking-[0.2em] text-subtle">
+                  THE MOMENT
+                </p>
+                <ol className="mt-4 space-y-4">
+                  {project.story.map((step, i) => (
+                    <li key={step.label} className="flex items-start gap-3">
+                      <ToastSpecimen
+                        variant={STEP_VARIANTS[i % STEP_VARIANTS.length]}
+                        className="mt-0.5 h-4 w-4 shrink-0 text-subtle"
+                      />
+                      <span className="flex flex-col gap-1">
+                        <span className="font-mono text-[9px] tracking-wider text-muted">
+                          {step.label}
+                        </span>
+                        <span className="text-[12px] leading-relaxed text-muted">
+                          {step.text}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  );
+}
