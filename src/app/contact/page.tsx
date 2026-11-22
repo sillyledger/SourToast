@@ -7,11 +7,24 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
-  { label: "Blog", href: "https://www.pieterborremans.com/blog" },
-  { label: "GitHub", href: "https://github.com/sillyledger" },
+  { label: "EMAIL", value: "p@ryoka.xyz", href: "mailto:p@ryoka.xyz", external: false },
   {
-    label: "Absurdity Index",
+    label: "BLOG",
+    value: "pieterborremans.com/blog",
+    href: "https://www.pieterborremans.com/blog",
+    external: true,
+  },
+  {
+    label: "GITHUB",
+    value: "github.com/sillyledger",
+    href: "https://github.com/sillyledger",
+    external: true,
+  },
+  {
+    label: "ABSURDITY",
+    value: "onpointvc.com/absurdity-projects",
     href: "https://www.onpointvc.com/absurdity-projects",
+    external: true,
   },
 ];
 
@@ -24,27 +37,32 @@ export default function ContactPage() {
         </h1>
         <div className="mt-10 grid max-w-[1120px] gap-x-12 gap-y-6 text-[17px] leading-[1.6] text-muted sm:grid-cols-2 sm:text-[18px]">
           <p className="max-w-[46ch]">
-            Placeholder. Ways to reach me will land here.
+            Most things here are dead. I&apos;m not. My inbox still works.
           </p>
           <p className="max-w-[46ch]">
-            In the meantime, the links below go somewhere real.
+            No forms, no funnels, no &quot;quick sync&quot;. Just an email, or one
+            of the links below.
           </p>
         </div>
       </section>
 
-      <section className="mt-16 border-t border-line">
-        {LINKS.map((link, index) => (
+      <section className="mt-16 flex max-w-[1280px] flex-col gap-[18px]">
+        {LINKS.map((link) => (
           <a
             key={link.label}
             href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between border-b border-line py-5 text-[18px] font-medium tracking-[-0.01em] text-foreground transition-colors hover:text-muted"
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            className="group grid grid-cols-[1fr_20px] gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr_20px] sm:items-baseline"
           >
-            <span>{link.label}</span>
-            <span className="flex items-center gap-5 font-mono text-[10px] text-subtle">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>↗</span>
+            <span className="col-span-2 font-mono text-[11px] tracking-[0.14em] text-subtle sm:col-span-1">
+              {link.label}
+            </span>
+            <span className="text-[17px] text-muted transition-colors group-hover:text-[var(--pop)]">
+              {link.value}
+            </span>
+            <span className="text-[12px] text-subtle transition-colors group-hover:text-[var(--pop)]">
+              ↗
             </span>
           </a>
         ))}
