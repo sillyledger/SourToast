@@ -1,0 +1,65 @@
+export const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ryokagroup.com/founder#pieter",
+      name: "Pieter Borremans",
+      givenName: "Pieter",
+      familyName: "Borremans",
+      jobTitle: "Writer, Content Creator, Founder",
+      description:
+        "Pieter Borremans is a writer, content creator, and founder with over two decades of experience in business, digital strategy, and content. Born in Asia and raised in Brussels, he writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
+      url: "https://www.pieterborremans.com",
+      image: "https://www.pieterborremans.com/images/pieter-borremans-writer.png",
+      birthPlace: { "@type": "Place", name: "Indonesia" },
+      nationality: { "@type": "Country", name: "Belgium" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "KdG University College",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Antwerp",
+          addressCountry: "BE",
+        },
+      },
+      homeLocation: [
+        { "@type": "Place", name: "Taichung, Taiwan" },
+        { "@type": "Place", name: "London, United Kingdom" },
+      ],
+      worksFor: {
+        "@type": "Organization",
+        "@id": "https://ryokagroup.com/#organization",
+        name: "Ryoka Group",
+      },
+      sameAs: [
+        "https://ryokagroup.com/founder",
+        "https://www.indiehacker.blog",
+        "https://echoroom.xyz/about",
+        "https://ryoka.xyz",
+        "https://www.linkedin.com/in/pieter-borremans/",
+        "https://medium.com/@borremanspieter",
+        "https://www.youtube.com/@PieterBorremans",
+        "https://github.com/sillyledger",
+        "https://www.pinterest.com/borremanspieter",
+        "https://www.f6s.com/pieterborremans",
+        "https://sourtoast.vercel.app",
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ryokagroup.com/#organization",
+      name: "Ryoka Group",
+      url: "https://www.ryokagroup.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sourtoast.vercel.app/#website",
+      url: "https://sourtoast.vercel.app",
+      name: "SourToast",
+      description: "A graveyard for my dead projects.",
+      inLanguage: "en",
+      publisher: { "@id": "https://ryokagroup.com/founder#pieter" },
+    },
+  ],
+};
