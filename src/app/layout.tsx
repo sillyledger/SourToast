@@ -8,11 +8,26 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
+const TITLE = "SourToast | My Startup Graveyard by Pieter Borremans";
+const DESCRIPTION = "A graveyard for my dead projects.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sourtoast.xyz"),
-  title: "SourToast: a graveyard for my dead projects",
-  description: "A graveyard for my dead projects.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://sourtoast.xyz",
+    siteName: "SourToast",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
