@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SourToast — about mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --text: #f6f6f4;
+    --body: #bcbcb8;
+    --dim: #7c7c78;
+    --line: #242424;
+    --pop: #b8ff3b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 42px 32px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 24px; height: 24px; border-radius: 3px; background: var(--pop); display: flex; align-items: center; justify-content: center; }
+  .mark svg { width: 17px; height: 17px; }
+  .brand-name { font-size: 11px; letter-spacing: .14em; }
+  .nav { margin-top: 68px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; color: var(--body); }
+  .nav a:hover { color: var(--text); }
+  .nav .active { color: var(--text); }
+
+  main { margin-left: 260px; padding: 36px 56px 100px; }
+  .topbar { display: flex; justify-content: flex-end; font-size: 10px; color: var(--dim); }
+  .topbar a { color: var(--body); }
+  .topbar a:hover { color: var(--text); }
+
+  .hero { margin-top: 18px; }
+  h1 { margin: 0; font-size: clamp(3.5rem, 6.4vw, 6.5rem); font-weight: 500; line-height: 1.02; letter-spacing: -.055em; }
+  .copy { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1120px; font-size: 18px; line-height: 1.6; color: var(--body); }
+  .copy p { margin: 0; max-width: 46ch; }
+  .accent { color: var(--pop); text-decoration: underline dotted; text-underline-offset: 4px; }
+
+  .story { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; max-width: 72ch; font-size: 17px; line-height: 1.65; color: var(--body); }
+  .story p { margin: 0; }
+
+  .facts { margin-top: 72px; display: flex; flex-direction: column; gap: 18px; max-width: 1280px; }
+  .fact { display: grid; grid-template-columns: 150px 1fr; gap: 20px; }
+  .fact-label { font-size: 11px; letter-spacing: .14em; color: var(--dim); }
+  .fact-value { font-size: 17px; line-height: 1.55; color: var(--body); max-width: 70ch; }
+
+  .ending { margin-top: 72px; font-size: 18px; line-height: 1.6; color: var(--body); max-width: 46ch; }
+
+  @media (max-width: 1100px) {
+    .sidebar { display: none; }
+    main { margin-left: 0; padding: 28px 24px 80px; }
+    .copy { grid-template-columns: 1fr; gap: 24px; }
+    .fact { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6 21 V10 C6 6 8.5 4 12 4 C15.5 4 18 6 18 10 V21 Z" fill="#0a0a0a"/></svg></span>
+      <span class="brand-name mono">SOURTOAST</span>
+    </div>
+    <nav class="nav mono">
+      <a href="#">Graveyard</a>
+      <a class="active" href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="topbar mono"><a href="#">GitHub ↗</a></div>
+
+    <section class="hero">
+      <h1>about</h1>
+      <div class="copy">
+        <p>I'm <a class="accent" href="#">Pieter Borremans</a>. Writer, content creator, founder, and proud owner of too many domains.</p>
+        <p>Born in Asia, raised in Belgium, now split between Taichung and London. I've been moving abroad for 25 years. The trip got out of hand.</p>
+      </div>
+    </section>
+
+    <section class="story">
+      <p>I spent years in business and digital strategy. Turns out I'd rather write things people want to read and build things people want to use. So I cut the rest.</p>
+      <p>These days that means writing about content, creativity, and starting over on purpose. Plus an audio journal podcast, because some things are easier said than written. Also because I like talking.</p>
+    </section>
+
+    <section class="facts">
+      <div class="fact">
+        <div class="fact-label mono">STARTED</div>
+        <div class="fact-value">First business at 22. Sold it years later, just before AI made everyone a developer. Rude timing.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label mono">DOING</div>
+        <div class="fact-value"><a class="accent" href="https://www.ryokagroup.com" target="_blank" rel="noopener noreferrer">Ryoka Group ↗</a> and <a class="accent" href="https://www.onpointvc.com" target="_blank" rel="noopener noreferrer">OnPoint VC ↗</a>. I build internet brands and software, some of it unhinged. All with my own money. It's just me.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label mono">WRITING</div>
+        <div class="fact-value">About the lonely, weird, emotional side of building alone. Burnout, decision fatigue, and the small wins that keep you going.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label mono">ALSO</div>
+        <div class="fact-value">A podcast, a $168M lifetime earnings challenge, and a growing pile of projects that didn't make it.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label mono">2026</div>
+        <div class="fact-value">Newly founded path career: content creator and builder. Starting over on purpose, this time with fewer domains.</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label mono">ELSEWHERE</div>
+        <div class="fact-value">You can also find me on <a class="accent" href="https://www.linkedin.com/in/pieter-borremans/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>, <a class="accent" href="https://www.pinterest.com/borremanspieter/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>, and <a class="accent" href="https://www.f6s.com/pieterborremans" target="_blank" rel="noopener noreferrer">F6S ↗</a>.</div>
+      </div>
+    </section>
+
+    <p class="ending">If it can go sour, it'll probably end up here.</p>
+  </main>
+</body>
+</html>

@@ -3,14 +3,8 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "About — SourToast",
-  description: "The story behind the graveyard.",
+  description: "About Pieter Borremans.",
 };
-
-const SECTIONS = [
-  { label: "WHO", text: "Pieter Borremans. Solo builder, writer, and collector of dead domains." },
-  { label: "WHY", text: "Every project starts fresh. Some turn sour. This is where they go." },
-  { label: "WHAT", text: "A low-maintenance display. Once buried, a project stays buried." },
-];
 
 export default function AboutPage() {
   return (
@@ -21,10 +15,7 @@ export default function AboutPage() {
         </h1>
         <div className="mt-10 grid max-w-[1120px] gap-x-12 gap-y-6 text-[17px] leading-[1.6] text-muted sm:grid-cols-2 sm:text-[18px]">
           <p className="max-w-[46ch]">
-            Placeholder. This is where the story behind the graveyard will go.
-          </p>
-          <p className="max-w-[46ch]">
-            Built by{" "}
+            I&apos;m{" "}
             <a
               href="https://www.pieterborremans.com/blog"
               target="_blank"
@@ -33,27 +24,139 @@ export default function AboutPage() {
             >
               Pieter Borremans
             </a>
-            . Content coming later.
+            . Writer, content creator, founder, and proud owner of too many
+            domains.
+          </p>
+          <p className="max-w-[46ch]">
+            Born in Asia, raised in Belgium, now split between Taichung and
+            London. I&apos;ve been moving abroad for 25 years. The trip got out
+            of hand.
+          </p>
+        </div>
+
+        <div className="mt-10 flex max-w-[72ch] flex-col gap-4 text-[17px] leading-[1.65] text-muted">
+          <p>
+            I spent years in business and digital strategy. Turns out I&apos;d
+            rather write things people want to read and build things people want
+            to use. So I cut the rest.
+          </p>
+          <p>
+            These days that means writing about content, creativity, and
+            starting over on purpose. Plus an audio journal podcast, because
+            some things are easier said than written. Also because I like
+            talking.
           </p>
         </div>
       </section>
 
-      <section className="mt-16 grid gap-4 sm:grid-cols-3">
-        {SECTIONS.map((section, index) => (
-          <div
-            key={section.label}
-            className="rounded-xl border border-line bg-surface p-6"
-          >
-            <div className="flex items-center justify-between font-mono text-[10px] text-subtle">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span className="status-label">{section.label}</span>
-            </div>
-            <p className="mt-16 text-[14px] leading-relaxed text-muted">
-              {section.text}
-            </p>
-          </div>
-        ))}
+      <section className="mt-16 flex max-w-[1280px] flex-col gap-[18px]">
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            STARTED
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            First business at 22. Sold it years later, just before AI made
+            everyone a developer. Rude timing.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            DOING
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            <a
+              href="https://www.ryokagroup.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              Ryoka Group ↗
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://www.onpointvc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              OnPoint VC ↗
+            </a>
+            . I build internet brands and software, some of it unhinged. All
+            with my own money. It&apos;s just me.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            WRITING
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            About the lonely, weird, emotional side of building alone. Burnout,
+            decision fatigue, and the small wins that keep you going.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            ALSO
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            A podcast, a $168M lifetime earnings challenge, and a growing pile
+            of projects that didn&apos;t make it.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            2026
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            Newly founded path career: content creator and builder. Starting
+            over on purpose, this time with fewer domains.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-[150px_1fr]">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
+            ELSEWHERE
+          </span>
+          <p className="text-[17px] leading-relaxed text-muted">
+            You can also find me on{" "}
+            <a
+              href="https://www.linkedin.com/in/pieter-borremans/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              LinkedIn ↗
+            </a>
+            ,{" "}
+            <a
+              href="https://www.pinterest.com/borremanspieter/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              Pinterest ↗
+            </a>
+            , and{" "}
+            <a
+              href="https://www.f6s.com/pieterborremans"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-link"
+            >
+              F6S ↗
+            </a>
+            .
+          </p>
+        </div>
       </section>
+
+      <p className="mt-16 text-[18px] leading-[1.6] text-muted">
+        If it can go sour, it&apos;ll probably end up here.
+      </p>
     </SiteShell>
   );
 }
