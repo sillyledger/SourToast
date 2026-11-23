@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AngryToast } from "./angry-toast";
+import { ArrowUpRight } from "./arrow-up-right";
 import { MobileNav } from "./mobile-nav";
 import { NAV } from "@/lib/nav";
 
@@ -56,7 +57,8 @@ export function SiteShell({
             href="https://github.com/sillyledger"
             className="font-mono text-[10px] text-muted transition-colors hover:text-foreground"
           >
-            GitHub ↗
+            GitHub
+            <ArrowUpRight className="ml-1 inline-block h-2.5 w-2.5" />
           </a>
         </div>
         {children}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
@@ -62,8 +63,8 @@ export default function ContactPage() {
             <span className="text-[17px] text-muted transition-colors group-hover:text-[var(--pop)]">
               {link.value}
             </span>
-            <span className="text-[12px] text-subtle transition-colors group-hover:text-[var(--pop)]">
-              ↗
+            <span className="text-subtle transition-colors group-hover:text-[var(--pop)]">
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </a>
         ))}

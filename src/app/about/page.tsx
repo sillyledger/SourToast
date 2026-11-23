@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
@@ -70,18 +71,20 @@ export default function AboutPage() {
               href="https://www.ryokagroup.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-link"
+              className="inline-link inline-flex items-center gap-1"
             >
-              Ryoka Group ↗
+              Ryoka Group
+              <ArrowUpRight className="h-3 w-3" />
             </a>{" "}
             and{" "}
             <a
               href="https://www.onpointvc.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-link"
+              className="inline-link inline-flex items-center gap-1"
             >
-              OnPoint VC ↗
+              OnPoint VC
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             . I build internet brands and software, some of it unhinged. All
             with my own money. It&apos;s just me.
@@ -128,27 +131,30 @@ export default function AboutPage() {
               href="https://www.linkedin.com/in/pieter-borremans/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-link"
+              className="inline-link inline-flex items-center gap-1"
             >
-              LinkedIn ↗
+              LinkedIn
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             ,{" "}
             <a
               href="https://www.pinterest.com/borremanspieter/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-link"
+              className="inline-link inline-flex items-center gap-1"
             >
-              Pinterest ↗
+              Pinterest
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             , and{" "}
             <a
               href="https://www.f6s.com/pieterborremans"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-link"
+              className="inline-link inline-flex items-center gap-1"
             >
-              F6S ↗
+              F6S
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             .
           </p>
