@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 export const metadata: Metadata = {
   title: "About — SourToast",
   description: "About Pieter Borremans.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

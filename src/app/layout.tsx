@@ -9,8 +9,10 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sourtoast.xyz"),
   title: "SourToast: a graveyard for my dead projects",
-  description: "Every idea starts fresh. Some turn sour.",
+  description: "A graveyard for my dead projects.",
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

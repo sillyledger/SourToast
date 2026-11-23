@@ -43,7 +43,7 @@ export const structuredData = {
         "https://github.com/sillyledger",
         "https://www.pinterest.com/borremanspieter",
         "https://www.f6s.com/pieterborremans",
-        "https://sourtoast.vercel.app",
+        "https://sourtoast.xyz",
       ],
     },
     {
@@ -54,8 +54,8 @@ export const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://sourtoast.vercel.app/#website",
-      url: "https://sourtoast.vercel.app",
+      "@id": "https://sourtoast.xyz/#website",
+      url: "https://sourtoast.xyz",
       name: "SourToast",
       description: "A graveyard for my dead projects.",
       inLanguage: "en",

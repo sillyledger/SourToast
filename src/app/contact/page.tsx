@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 export const metadata: Metadata = {
   title: "Contact — SourToast",
   description: "Ways to reach Pieter Borremans.",
+  alternates: { canonical: "/contact" },
 };
 
 const LINKS = [
