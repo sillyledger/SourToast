@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { AngryToast } from "./angry-toast";
-
-const NAV = [
-  { key: "graveyard", label: "Graveyard", href: "/" },
-  { key: "about", label: "About", href: "/about" },
-  { key: "contact", label: "Contact", href: "/contact" },
-];
+import { MobileNav } from "./mobile-nav";
+import { NAV } from "@/lib/nav";
 
 export function SiteShell({
   active,
@@ -39,12 +35,19 @@ export function SiteShell({
         </nav>
       </aside>
 
-      <div className="flex items-center justify-between px-6 py-6 lg:hidden">
-        <Link href="/" className="flex items-center gap-2.5">
-          <AngryToast className="h-6 w-6" />
-          <span className="font-mono text-[11px] tracking-[0.14em]">SOURTOAST</span>
-        </Link>
-        <span className="font-mono text-[10px] text-muted">2026</span>
+      <div className="relative lg:hidden">
+        <div className="flex items-center justify-between px-6 py-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <AngryToast className="h-6 w-6" />
+            <span className="font-mono text-[11px] tracking-[0.14em]">
+              SOURTOAST
+            </span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-[10px] text-muted">2026</span>
+            <MobileNav active={active} />
+          </div>
+        </div>
       </div>
 
       <main className="px-6 pb-24 pt-2 lg:ml-[260px] lg:px-12 lg:pt-9 xl:px-16">
