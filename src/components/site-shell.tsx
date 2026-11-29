@@ -55,6 +55,8 @@ export function SiteShell({
         <div className="flex justify-end">
           <a
             href="https://github.com/sillyledger"
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-mono text-[10px] text-muted transition-colors hover:text-foreground"
           >
             GitHub
