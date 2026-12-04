@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
-  { label: "EMAIL", value: "p@ryoka.xyz", href: "mailto:p@ryoka.xyz", external: false },
+  { label: "EMAIL", value: "p@point7.be", href: "mailto:p@point7.be", external: false },
   {
     label: "BLOG",
     value: "pieterborremans.com/blog",
@@ -24,8 +24,8 @@ const LINKS = [
   },
   {
     label: "ABSURDITY",
-    value: "onpointvc.com/absurdity-projects",
-    href: "https://www.onpointvc.com/absurdity-projects",
+    value: "point7.be/absurd",
+    href: "https://point7.be/absurd",
     external: true,
   },
 ];

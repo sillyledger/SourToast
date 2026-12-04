@@ -78,12 +78,12 @@ export default function AboutPage() {
             </a>{" "}
             and{" "}
             <a
-              href="https://www.onpointvc.com"
+              href="https://point7.be"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-link inline-flex items-center gap-1"
             >
-              OnPoint VC
+              Point 7
               <ArrowUpRight className="h-3 w-3" />
             </a>
             . I build internet brands and software, some of it unhinged. All

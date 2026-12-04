@@ -25,7 +25,7 @@ export default function Home() {
           <p className="max-w-[46ch]">
             I also build{" "}
             <a
-              href="https://www.onpointvc.com/absurdity-projects"
+              href="https://point7.be/absurd"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-link"
@@ -44,12 +44,12 @@ export default function Home() {
         <span>
           © 2026 SOURTOAST,{" "}
           <a
-            href="https://www.onpointvc.com/absurdity-projects"
+            href="https://point7.be/absurd"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-link"
           >
-            An Absurdity Index project by OnPoint VC
+            Absurd project by Point 7
           </a>
         </span>
       </div>
