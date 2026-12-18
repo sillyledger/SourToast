@@ -62,3 +62,11 @@ body {
   margin-right: 7px;
   vertical-align: middle;
 }
+
+.status-label-alt {
+  color: var(--foreground);
+}
+
+.status-label-alt::before {
+  background: var(--foreground);
+}

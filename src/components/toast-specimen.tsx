@@ -8,7 +8,8 @@ export type ToastVariant =
   | "halved"
   | "cooked"
   | "undecided"
-  | "misfit";
+  | "misfit"
+  | "tombstone";
 
 const BASE = "M6 21 V10 C6 6 8.5 4 12 4 C15.5 4 18 6 18 10 V21 Z";
 
@@ -19,6 +20,25 @@ export function ToastSpecimen({
   variant: ToastVariant;
   className?: string;
 }) {
+  if (variant === "tombstone") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M6 21 V10 C6 6 8.5 4 12 4 C15.5 4 18 6 18 10 V21 Z" />
+        <path d="M3 21 H21" />
+        <path d="M12 8 V14 M9.5 10.5 H14.5" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"

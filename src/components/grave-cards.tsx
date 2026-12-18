@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight } from "./arrow-up-right";
 import { ToastSpecimen, type ToastVariant } from "./toast-specimen";
 
-type Step = { label: string; text: string };
+type Step = {
+  label: string;
+  text: string;
+  link?: { label: string; href: string };
+  variant?: ToastVariant;
+};
 
 type Project = {
   name: string;
@@ -11,6 +17,7 @@ type Project = {
   died: string;
   variant: ToastVariant;
   status: string;
+  reborn?: boolean;
   story?: Step[];
 };
 
@@ -20,7 +27,8 @@ const projects: Project[] = [
     pitch: "A curated directory of software, services, and platforms",
     died: "Aug 2026",
     variant: "cooked",
-    status: "COOKED",
+    status: "REBORN",
+    reborn: true,
     story: [
       { label: "THE IDEA", text: "Wanted to build one because everyone had one." },
       {
@@ -33,7 +41,13 @@ const projects: Project[] = [
       },
       {
         label: "THE END",
-        text: "Too much manual work. Still online on purpose, because people keep submitting projects.",
+        text: "Too much manual work. People kept submitting projects anyway.",
+      },
+      {
+        label: "THE AFTERLIFE",
+        text: "Rebuilt from scratch and renamed Stackdesk. New design, free listings, same tombstone.",
+        variant: "tombstone",
+        link: { label: "stackdesk.work", href: "https://stackdesk.work" },
       },
     ],
   },
@@ -150,7 +164,9 @@ export function GraveCards() {
                 <span className="absolute left-[18px] top-[18px] font-mono text-[10px] text-subtle">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="status-label absolute right-[18px] top-[18px] font-mono text-[10px]">
+                <span
+                  className={`status-label absolute right-[18px] top-[18px] font-mono text-[10px]${project.reborn ? " status-label-alt" : ""}`}
+                >
                   {project.status}
                 </span>
                 <ToastSpecimen
@@ -182,7 +198,7 @@ export function GraveCards() {
                   {project.story.map((step, i) => (
                     <li key={step.label} className="flex items-start gap-3">
                       <ToastSpecimen
-                        variant={STEP_VARIANTS[i % STEP_VARIANTS.length]}
+                        variant={step.variant ?? STEP_VARIANTS[i % STEP_VARIANTS.length]}
                         className="mt-0.5 h-4 w-4 shrink-0 text-subtle"
                       />
                       <span className="flex flex-col gap-1">
@@ -192,6 +208,17 @@ export function GraveCards() {
                         <span className="text-[12px] leading-relaxed text-muted">
                           {step.text}
                         </span>
+                        {step.link && (
+                          <a
+                            href={step.link.href}
+                            target="_blank"
+                            rel="noopener"
+                            className="inline-flex items-center gap-1 font-mono text-[11px] text-foreground hover:text-muted"
+                          >
+                            {step.link.label}
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        )}
                       </span>
                     </li>
                   ))}
