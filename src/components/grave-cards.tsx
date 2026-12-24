@@ -127,7 +127,7 @@ const projects: Project[] = [
       },
       {
         label: "THE POINT",
-        text: "Turned out I needed to start with something smaller. That became Stackdesk.",
+        text: "A PitchBook competitor was too big a bet. I put it aside to work on a small one first.",
       },
       {
         label: "THE END",
