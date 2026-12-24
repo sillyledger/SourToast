@@ -84,15 +84,15 @@ const projects: Project[] = [
   },
   {
     name: "Kiroka",
-    pitch: "Track your subscriptions and spending. It works. The brand doesn't fit.",
-    died: "Oct 2026",
-    variant: "misfit",
-    status: "MISLABELLED",
+    pitch: "Track your subscriptions and spending. It worked. The brand didn't fit.",
+    died: "Dec 2026",
+    variant: "burnt",
+    status: "BURNT",
     story: [
       { label: "THE IDEA", text: "Wanted to build a subscription tracker." },
       {
         label: "THE BUILD",
-        text: "Works flawlessly. Reminders come in like a charm.",
+        text: "Worked flawlessly. Reminders came in like a charm.",
       },
       {
         label: "THE PROBLEM",
@@ -105,7 +105,7 @@ const projects: Project[] = [
       { label: "THE NAME", text: "Bad domain again. It was a test project." },
       {
         label: "THE END",
-        text: "Dead, kinda. Still online, and will come back with a better idea and a rebrand.",
+        text: "Switched off in December 2026. It worked. Nobody used it.",
       },
     ],
   },
@@ -142,29 +142,104 @@ const projects: Project[] = [
     ],
   },
   {
-    name: "Breadly",
-    pitch: "LinkedIn for sourdough starters.",
-    died: "May 2023",
+    name: "Sorano",
+    pitch: "Public roadmaps for indie founders who build in the open.",
+    died: "Dec 2026",
+    variant: "halved",
+    status: "DEAD",
+    story: [
+      {
+        label: "THE IDEA",
+        text: "One public link for your roadmap and changelog. No login needed to view it.",
+      },
+      {
+        label: "THE BUILD",
+        text: "Built from scratch, with boards, labels and a changelog.",
+      },
+      {
+        label: "THE PRICE",
+        text: "Free for 3 boards, $4 a month, or $60 for life. The payments didn't work.",
+      },
+      {
+        label: "THE PROBLEM",
+        text: "Roadmap tools are everywhere, and plenty of them are free.",
+      },
+      {
+        label: "THE REALITY",
+        text: "Live for about six months. The only user was me.",
+      },
+      { label: "THE END", text: "Dead as a product in December 2026." },
+      {
+        label: "THE AFTERLIFE",
+        text: "Moved to personal use. It's now part of my own dashboard, and my public roadmaps are on point7.be.",
+        variant: "tombstone",
+        link: { label: "point7.be/roadmap", href: "https://point7.be/roadmap" },
+      },
+    ],
+  },
+  {
+    name: "Kira",
+    pitch: "Domain, SSL and DNS monitoring, with one health score.",
+    died: "Dec 2026",
     variant: "burnt",
     status: "BURNT",
+    story: [
+      {
+        label: "THE IDEA",
+        text: "Get a warning before a domain or SSL certificate expires, or when a DNS record changes.",
+      },
+      {
+        label: "THE NAME",
+        text: "Started as Tenkaro, became Kira, and lived at kirapulse.com.",
+      },
+      {
+        label: "THE BUILD",
+        text: "Built in June and July 2026, with a dashboard and a health score from 0 to 100.",
+      },
+      {
+        label: "THE PRICE",
+        text: "Free, $9 or $29 a month. The homepage only had a waitlist.",
+      },
+      {
+        label: "THE REALITY",
+        text: "The last code went in on July 12. Then nothing for five months.",
+      },
+      {
+        label: "THE END",
+        text: "Switched off in December 2026. It never launched.",
+      },
+    ],
   },
   {
-    name: "Crumb",
-    pitch: "A podcast about podcasts about bread.",
-    died: "Jun 2023",
+    name: "Strevius",
+    pitch: "A knowledge base and project tool for teams, like Notion.",
+    died: "Dec 2026",
     variant: "crumbs",
     status: "CRUMBS",
-  },
-  {
-    name: "Toastify",
-    pitch: "NFTs, but they're toast.",
-    died: "Nov 2022",
-    variant: "bitten",
-    status: "BITTEN",
+    story: [
+      { label: "THE IDEA", text: "One place for everything a company knows." },
+      {
+        label: "THE BUILD",
+        text: "Got a login, a dashboard and a notes editor in July 2026.",
+      },
+      {
+        label: "THE PIVOT",
+        text: "In September the homepage switched to investment funds. That was the last update it ever got.",
+      },
+      {
+        label: "THE PRICE",
+        text: "Free or $29 a month, under a badge that said launching soon.",
+      },
+      { label: "THE DOMAIN", text: "Even the domain expired." },
+      { label: "THE END", text: "Dead. Fucking dead." },
+    ],
   },
 ];
 
 export const PROJECT_COUNT = String(projects.length).padStart(2, "0");
+export const RESURRECTED_COUNT = String(
+  projects.filter((project) => project.reborn).length,
+).padStart(2, "0");
 
 const STEP_VARIANTS: ToastVariant[] = [
   "stale",

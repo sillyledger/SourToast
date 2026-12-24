@@ -1,4 +1,8 @@
-import { GraveCards, PROJECT_COUNT } from "@/components/grave-cards";
+import {
+  GraveCards,
+  PROJECT_COUNT,
+  RESURRECTED_COUNT,
+} from "@/components/grave-cards";
 import { SiteShell } from "@/components/site-shell";
 
 export default function Home() {
@@ -40,7 +44,7 @@ export default function Home() {
       <GraveCards />
 
       <div className="mt-16 flex items-center justify-between border-t border-line pt-6 font-mono text-[10px] text-subtle">
-        <span>{PROJECT_COUNT} BURIED · 00 RESURRECTED</span>
+        <span>{PROJECT_COUNT} BURIED · {RESURRECTED_COUNT} RESURRECTED</span>
         <span>
           © 2026 SOURTOAST,{" "}
           <a

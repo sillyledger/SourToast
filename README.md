@@ -17,5 +17,5 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Content
 
-The buried projects live in `src/lib/graves.ts`. Edit that file to change what
+The buried projects live in `src/components/grave-cards.tsx`. Edit that file to change what
 appears on the page.
