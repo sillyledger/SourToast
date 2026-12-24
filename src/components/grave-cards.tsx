@@ -110,6 +110,38 @@ const projects: Project[] = [
     ],
   },
   {
+    name: "Aegos Intel",
+    pitch: "Data and company intelligence. A PitchBook competitor, in theory.",
+    died: "Dec 2026",
+    variant: "cooked",
+    status: "REBORN",
+    reborn: true,
+    story: [
+      {
+        label: "THE IDEA",
+        text: "Wanted to take on PitchBook and CB Insights. Alone.",
+      },
+      {
+        label: "THE BRAND",
+        text: "Bought aegosintel.com and kept it for a year. The name was the best part.",
+      },
+      {
+        label: "THE POINT",
+        text: "Turned out I needed to start with something smaller. That became Stackdesk.",
+      },
+      {
+        label: "THE END",
+        text: "Never got built. It was a domain and a big idea.",
+      },
+      {
+        label: "THE AFTERLIFE",
+        text: "Reborn as aegos, my personal AI brain. Same domain, completely different idea.",
+        variant: "tombstone",
+        link: { label: "aegosintel.com", href: "https://www.aegosintel.com" },
+      },
+    ],
+  },
+  {
     name: "Breadly",
     pitch: "LinkedIn for sourdough starters.",
     died: "May 2023",
