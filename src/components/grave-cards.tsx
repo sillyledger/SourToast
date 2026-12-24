@@ -54,9 +54,9 @@ const projects: Project[] = [
   {
     name: "Liyo",
     pitch: "One shareable page for your stack, tools, books and desk setup.",
-    died: "TBD",
-    variant: "undecided",
-    status: "UNDECIDED",
+    died: "Dec 2026",
+    variant: "burnt",
+    status: "BURNT",
     story: [
       {
         label: "THE IDEA",
@@ -78,7 +78,7 @@ const projects: Project[] = [
       { label: "THE NAME", text: "Wrong name again, probably." },
       {
         label: "THE END",
-        text: "Probably cooked to fuck. Might make a comeback in 2028.",
+        text: "Cooked to fuck. Switched off in December 2026. No comeback.",
       },
     ],
   },
